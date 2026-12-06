@@ -26,10 +26,15 @@ def handle_list():
     show_books(books)
 
 
-def handle_add():
+def handle_add() -> None:
     print("\nAdd a New Book\n")
 
-    title = input("Title: ").strip()
+    while True:
+        title = input("Title: ").strip()
+        if title:
+            break
+        print("Title cannot be empty. Please try again.")
+
     author = input("Author: ").strip()
     year_str = input("Year: ").strip()
 
@@ -50,11 +55,11 @@ def handle_remove():
     print("\nBook removed if it existed.\n")
 
 
-def handle_find():
-    print("\nFind Books by Author\n")
+def handle_find() -> None:
+    print("\nFind Books by Title or Author\n")
 
-    author = input("Author name: ").strip()
-    books = collection.find_by_author(author)
+    query = input("Enter part of a title or author name: ").strip()
+    books = collection.filter_books(query=query)
 
     show_books(books)
 
@@ -67,7 +72,7 @@ Commands:
   list     - Show all books
   add      - Add a new book
   remove   - Remove a book by title
-  find     - Find books by author
+  find     - Find books by title or author
   help     - Show this help message
 """)
 

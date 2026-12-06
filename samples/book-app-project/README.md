@@ -35,6 +35,22 @@ python book_app.py remove
 python book_app.py help
 ```
 
+Choose `find` to search by part of a book title or author name. The search
+ignores letter case and displays every match.
+
+## Using the graphical app
+
+Start the desktop app from this directory:
+
+```bash
+python book_app_gui.py
+```
+
+Type part of a title or author to search as you type. Choose **Read**, **Unread**,
+or **All** to filter by reading status. Enter either or both years in **Year
+range**, then select **Apply**. The search and filters work together; leave a
+field empty to skip that filter.
+
 ## Running Tests
 
 ```bash
